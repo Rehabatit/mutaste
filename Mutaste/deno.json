@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "dev": "deno run --watch --allow-all ./js/main.js",
+    "db:init": "deno run --allow-all ./tasks/db-init.js"
+  },
+  "imports": {
+    "@std/http": "jsr:@std/http",
+    "@db/sqlite": "jsr:@db/sqlite@^0.13.0"
+  }
+}

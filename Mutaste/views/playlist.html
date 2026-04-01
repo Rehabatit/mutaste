@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset ="UTF-8"/>
+        <title> Mutaste - playlist</title>
+        <link rel="stylesheet" href="mainDesign.css" />
+    </head>
+    <body>
+
+    <header class="site-header">
+      <nav class="site-nav">
+        <a href="/" class="site-logo">Mutaste</a>
+        <input type="text" class="site-search" placeholder="Search playlists..." />
+        <a href="/logout" class="site-nav-link">Logout</a>
+      </nav>
+    </header>
+
+    <main>
+        <div class="full-layout">
+         <div class="playlist-layout">
+          
+          <!-- Left Column: Cover, Rating, Actions -->
+          <div class="playlist-media">
+            <img src="/playlist-example-img.png" alt="Playlist Cover" class="playlist-cover" />
+            
+            <form method="POST" action="/playlist/:id/rate" class="playlist-rating-form">
+              <div class="playlist-rating-bar">
+                <input type="radio" id="star5" name="rating" value="5" />
+                <label for="star5">★</label>
+                
+                <input type="radio" id="star4" name="rating" value="4" />
+                <label for="star4">★</label>
+                
+                <input type="radio" id="star3" name="rating" value="3" />
+                <label for="star3">★</label>
+                
+                <input type="radio" id="star2" name="rating" value="2" />
+                <label for="star2">★</label>
+                
+                <input type="radio" id="star1" name="rating" value="1" />
+                <label for="star1">★</label>
+              </div>
+              <button type="submit" class="playlist-button-inline">Rate</button>
+            </form>
+
+            <section class="playlist-panel playlist-meta-panel">
+              <p><strong>Uploaded by:</strong> username</p>
+              <div class="playlist-divider"></div>
+              <p><strong>Description:</strong></p>
+              <p>This is the playlist description. It can be multiple lines long and describes what kind of music is in this playlist.</p>
+            </section>
+          </div>
+
+          <div class="playlist-details">
+            <h1 class="playlist-title">Playlist Title Here</h1>
+            
+            <!-- Uploaded by & Description Panel -->
+
+            <!-- Tags Panel -->
+            <section class="playlist-panel playlist-tags-panel">
+              <p><strong>Tags:</strong></p>
+              <div class="playlist-tags">
+                <span class="playlist-tag">Pop</span>
+                <span class="playlist-tag">Rock</span>
+                <span class="playlist-tag">2020s</span>
+              </div>
+            </section>
+            <!-- Tracks Panel (Takes remaining space) -->
+            <section class="playlist-panel playlist-tracklist">
+              <h3 class="panel-title">Tracks (5)</h3>
+              <ol>
+                <li><span class="track-number">1.</span> Song Title One</li>
+                <li><span class="track-number">2.</span> Song Title Two</li>
+                <li><span class="track-number">3.</span> Song Title Three</li>
+                <li><span class="track-number">4.</span> Song Title Four</li>
+                <li><span class="track-number">5.</span> Song Title Five</li>
+              </ol>
+            </section>
+          </div>
+        </div>
+
+        <section class="playlist-comments-section">
+          <h2 class="playlist-title">Comments</h2>
+          
+          
+          <div class="comment-form">
+            <form method="POST" action="/playlist/:id/comment" class="comment-form-content">
+              <div class="form-input-group-comment">
+                <label for="comment-text">Add a Comment</label>
+                <textarea 
+                  id="comment-text" 
+                  name="comment" 
+                  rows="4" 
+                  placeholder="Share your thoughts about this playlist..."
+                  required></textarea>
+              </div>
+              <button type="submit">Post Comment</button>
+            </form>
+          </div>
+          <!-- Comments Display -->
+          <div class="comments-display">
+            <article class="playlist-comment">
+              <div class="comment-header">
+                <span class="comment-user">UserOne</span>
+                <span class="comment-date">Jan 15, 2026</span>
+              </div>
+              <p class="comment-content">This playlist is amazing! Great selection of songs.</p>
+            </article>
+            
+            <article class="playlist-comment">
+              <div class="comment-header">
+                <span class="comment-user">MusicLover</span>
+                <span class="comment-date">Jan 12, 2026</span>
+              </div>
+              <p class="comment-content">Added this to my favorites. Thanks for sharing!</p>
+            </article>
+            
+            <article class="playlist-comment">
+              <div class="comment-header">
+                <span class="comment-user">PlaylistFan</span>
+                <span class="comment-date">Jan 10, 2026</span>
+              </div>
+              <p class="comment-content">The second half of this playlist is fire 🔥</p>
+            </article>
+          </div>
+        </section>
+        </div>
+
+    </main>
+
+        <footer class="site-footer">
+      <p>
+        © 2026 Mutaste. All rights reserved. |
+        <a href="/support">Support</a>
+      </p>
+    </footer>
+
+    </body>
+</html>
